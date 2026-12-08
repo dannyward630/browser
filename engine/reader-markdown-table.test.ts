@@ -30,3 +30,11 @@ test("the reader keeps adjacent table cells separate in Markdown", async () => {
   expect(markdown).toContain("Test | bun test")
   expect(markdown).toContain("Use Bun for these commands.")
 })
+
+test("keeps cells separate when HTML omits closing tags", () => {
+  expect(toMarkdown("<table><tr><th>Action<td>Command<tr><td>Next<td>Step</table>").split(/\n+/)).toEqual(["Action | Command", "Next | Step"])
+})
+
+test("ignores comments between explicitly closed cells", () => {
+  expect(toMarkdown("<table><tr><td>Action</td><!-- <td>ignored</td> --><td>Command</td></tr></table>")).toBe("Action | Command")
+})
